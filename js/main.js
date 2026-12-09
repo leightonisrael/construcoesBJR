@@ -1,6 +1,8 @@
 /* ===== Mobile Menu ===== */
 var WHATSAPP_URL = 'https://wa.me/5584986288215?text=Ol%C3%A1%2C%20vim%20pelo%20Site%2C%20gostaria%20de%20ter%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20im%C3%B3veis!';
 
+var MAPS_URL = 'https://maps.app.goo.gl/ERKMywXLoPXimi376';
+
 function setMenu(open) {
   var nav = document.getElementById('navMenu');
   var hamburger = document.getElementById('hamburger');
@@ -28,6 +30,19 @@ function toggleMenu() {
   cta.className = 'btn btn-gold nav-cta';
   cta.innerHTML = '<i class="fab fa-whatsapp"></i> Simule seu financiamento';
   nav.appendChild(cta);
+
+  /* Botão de localização do escritório no header (entre a logo e o menu) */
+  var hamburgerBtn = document.getElementById('hamburger');
+  if (hamburgerBtn) {
+    var loc = document.createElement('a');
+    loc.href = MAPS_URL;
+    loc.target = '_blank';
+    loc.rel = 'noopener';
+    loc.className = 'header-location';
+    loc.setAttribute('aria-label', 'Ver a localização do escritório no Google Maps');
+    loc.innerHTML = '<i class="fas fa-location-dot" aria-hidden="true"></i><span>Localização</span>';
+    hamburgerBtn.parentNode.insertBefore(loc, hamburgerBtn);
+  }
 
   /* Fundo escurecido atrás do menu; toque fora fecha */
   var backdrop = document.createElement('div');
